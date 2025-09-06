@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catch Up with AI - Smart Study Companion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <div class="hero-content">
+                <h1><i class="fas fa-rocket"></i> Catch Up with AI</h1>
+                <p class="hero-subtitle">Your smart study companion for getting back on track</p>
+                <div class="mindset-boost">
+                    <i class="fas fa-heart"></i>
+                    <span id="mindset-message">You've got this! One step at a time.</span>
+                </div>
+            </div>
+            <div class="progress-ring">
+                <svg class="progress-svg" width="120" height="120">
+                    <circle class="progress-bg" cx="60" cy="60" r="54"></circle>
+                    <circle class="progress-bar" cx="60" cy="60" r="54" id="progress-circle"></circle>
+                </svg>
+                <div class="progress-text">
+                    <span id="progress-percent">0%</span>
+                    <small>Complete</small>
+                </div>
+            </div>
+        </header>
+
+        <nav class="step-nav">
+            <div class="step" data-step="1">
+                <div class="step-number">1</div>
+                <span>Study Guide</span>
+            </div>
+            <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <span>Practice</span>
+            </div>
+            <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <span>Quiz</span>
+            </div>
+            <div class="step" data-step="4">
+                <div class="step-number">4</div>
+                <span>Get Help</span>
+            </div>
+            <div class="step" data-step="5">
+                <div class="step-number">5</div>
+                <span>Review</span>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <!-- Step 1: Study Guide -->
+            <section class="step-content active" id="step-1">
+                <div class="step-header">
+                    <h2><i class="fas fa-book-open"></i> Step 1: Upload Materials & Create Study Guide</h2>
+                    <p>First, upload your materials to your AI assistant, then build a personalized study guide.</p>
+                </div>
+
+                <div class="upload-instructions">
+                    <h3><i class="fas fa-upload"></i> Upload Your Materials to AI</h3>
+                    <div class="instruction-box">
+                        <p><strong>Important:</strong> Before using this tool, upload your study materials directly to your AI assistant (ChatGPT, Claude, etc.).</p>
+                        <p><strong>The more materials you upload, the better!</strong> Upload everything you have:</p>
+                        <ul>
+                            <li>PDFs of textbooks and lecture notes</li>
+                            <li>Images of worksheets and handwritten notes</li>
+                            <li>Practice exams and quizzes</li>
+                            <li>Any other relevant materials</li>
+                        </ul>
+                        <p>After uploading, check off what you've uploaded below:</p>
+                    </div>
+                </div>
+
+                <div class="materials-checklist">
+                    <h4>What materials did you upload? (Check all that apply)</h4>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="uploaded-materials" value="textbook" id="material-textbook">
+                            <span class="checkmark"></span>
+                            Textbook
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="uploaded-materials" value="lecture-notes" id="material-lecture">
+                            <span class="checkmark"></span>
+                            Lecture Notes
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="uploaded-materials" value="worksheet" id="material-worksheet">
+                            <span class="checkmark"></span>
+                            Worksheets
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="uploaded-materials" value="practice-exam" id="material-exam">
+                            <span class="checkmark"></span>
+                            Practice Exams
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="uploaded-materials" value="other" id="material-other">
+                            <span class="checkmark"></span>
+                            Other
+                        </label>
+                    </div>
+                    <div class="form-group" id="other-material-group" style="display: none;">
+                        <label for="other-material-text">Please specify other materials:</label>
+                        <input type="text" id="other-material-text" placeholder="e.g., homework assignments, study guides, flashcards">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="subject">Subject/Topic:</label>
+                        <input type="text" id="subject" placeholder="e.g., Calculus, Biology, History">
+                    </div>
+                    <div class="form-group">
+                        <label for="study-topic">Specific Topic for Study Guide:</label>
+                        <input type="text" id="study-topic" placeholder="e.g., Derivatives, Cell Division, World War I">
+                    </div>
+                </div>
+
+                <div class="study-guide-options">
+                    <h4>What to include in your study guide:</h4>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="study-options" value="vocabulary" checked>
+                            <span class="checkmark"></span>
+                            Key vocabulary with definitions
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="study-options" value="formulas" checked>
+                            <span class="checkmark"></span>
+                            Important formulas
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="study-options" value="concepts" checked>
+                            <span class="checkmark"></span>
+                            Main concepts explained simply
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="study-options" value="cheatsheet" checked>
+                            <span class="checkmark"></span>
+                            1-page cheat sheet
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="study-options" value="diagrams">
+                            <span class="checkmark"></span>
+                            Diagrams if helpful
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="study-options" value="mistakes">
+                            <span class="checkmark"></span>
+                            Common mistakes to avoid
+                        </label>
+                    </div>
+                </div>
+
+                <div class="generated-prompt">
+                    <h4><i class="fas fa-magic"></i> Your AI Prompt:</h4>
+                    <div class="prompt-box" id="step1-prompt">
+                        Select your preferences above to generate your study guide prompt!
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt('step1-prompt')">
+                        <i class="fas fa-copy"></i> Copy Prompt
+                    </button>
+                </div>
+            </section>
+
+            <!-- Step 2: Practice Problems -->
+            <section class="step-content" id="step-2">
+                <div class="step-header">
+                    <h2><i class="fas fa-calculator"></i> Step 2: Generate Practice Problems</h2>
+                    <p>Get custom practice problems based on your uploaded materials.</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="practice-topic">Topic:</label>
+                        <input type="text" id="practice-topic" placeholder="e.g., Quadratic equations">
+                    </div>
+                    <div class="form-group">
+                        <label for="problem-count">Number of problems:</label>
+                        <select id="problem-count">
+                            <option value="3">3 problems</option>
+                            <option value="5" selected>5 problems</option>
+                            <option value="10">10 problems</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="problem-style-selector" id="practice-style-options">
+                    <label>Generate problems in the style of:</label>
+                    <div class="checkbox-grid">
+                        <!-- Dynamically populated based on uploaded materials -->
+                    </div>
+                </div>
+
+                <div class="difficulty-selector">
+                    <label>Difficulty Level:</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="difficulty" value="Easy">
+                            <span class="radio-mark"></span>
+                            Easy
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="difficulty" value="Medium" checked>
+                            <span class="radio-mark"></span>
+                            Medium
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="difficulty" value="Hard">
+                            <span class="radio-mark"></span>
+                            Hard
+                        </label>
+                    </div>
+                </div>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" id="include-solutions" checked>
+                    <span class="checkmark"></span>
+                    Include step-by-step solutions
+                </label>
+
+                <div class="generated-prompt">
+                    <h4><i class="fas fa-magic"></i> Your AI Prompt:</h4>
+                    <div class="prompt-box" id="step2-prompt">
+                        Fill in the details above to generate your practice problems prompt!
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt('step2-prompt')">
+                        <i class="fas fa-copy"></i> Copy Prompt
+                    </button>
+                </div>
+            </section>
+
+            <!-- Step 3: Build Quiz -->
+            <section class="step-content" id="step-3">
+                <div class="step-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Step 3: Build a Quiz</h2>
+                    <p>Test yourself with a custom quiz based on your uploaded materials.</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quiz-topic">Topic:</label>
+                        <input type="text" id="quiz-topic" placeholder="e.g., Photosynthesis">
+                    </div>
+                    <div class="form-group">
+                        <label for="quiz-questions">Number of questions:</label>
+                        <select id="quiz-questions">
+                            <option value="5">5 questions</option>
+                            <option value="10" selected>10 questions</option>
+                            <option value="15">15 questions</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="quiz-style-selector" id="quiz-style-options">
+                    <label>Generate quiz in the style of:</label>
+                    <div class="checkbox-grid">
+                        <!-- Dynamically populated based on uploaded materials -->
+                    </div>
+                </div>
+
+                <div class="format-selector">
+                    <label>Quiz Format:</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="quiz-format" value="Multiple choice" checked>
+                            <span class="radio-mark"></span>
+                            Multiple choice
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="quiz-format" value="Free response">
+                            <span class="radio-mark"></span>
+                            Free response
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="quiz-format" value="Mix">
+                            <span class="radio-mark"></span>
+                            Mixed format
+                        </label>
+                    </div>
+                </div>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" id="include-answer-key" checked>
+                    <span class="checkmark"></span>
+                    Include answer key
+                </label>
+
+                <div class="generated-prompt">
+                    <h4><i class="fas fa-magic"></i> Your AI Prompt:</h4>
+                    <div class="prompt-box" id="step3-prompt">
+                        Configure your quiz settings above to generate your prompt!
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt('step3-prompt')">
+                        <i class="fas fa-copy"></i> Copy Prompt
+                    </button>
+                </div>
+            </section>
+
+            <!-- Step 4: Get Help -->
+            <section class="step-content" id="step-4">
+                <div class="step-header">
+                    <h2><i class="fas fa-question-circle"></i> Step 4: Ask for Help</h2>
+                    <p>Stuck on something? Get personalized help from your AI tutor.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="help-concept">What concept are you stuck on?</label>
+                    <input type="text" id="help-concept" placeholder="e.g., Finding derivatives of composite functions">
+                </div>
+
+                <div class="help-options">
+                    <label>What kind of help do you need?</label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="help-type" value="explain" checked>
+                            <span class="checkmark"></span>
+                            Explain it simply
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="help-type" value="example" checked>
+                            <span class="checkmark"></span>
+                            Give a real-world example
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="help-type" value="steps" checked>
+                            <span class="checkmark"></span>
+                            Break it into steps
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="help-type" value="quiz" checked>
+                            <span class="checkmark"></span>
+                            Quiz me to check understanding
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="help-type" value="flashcards">
+                            <span class="checkmark"></span>
+                            Turn it into flashcards
+                        </label>
+                    </div>
+                </div>
+
+                <div class="generated-prompt">
+                    <h4><i class="fas fa-magic"></i> Your AI Prompt:</h4>
+                    <div class="prompt-box" id="step4-prompt">
+                        Tell us what you're stuck on to generate your help request!
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt('step4-prompt')">
+                        <i class="fas fa-copy"></i> Copy Prompt
+                    </button>
+                </div>
+            </section>
+
+            <!-- Step 5: Review Progress -->
+            <section class="step-content" id="step-5">
+                <div class="step-header">
+                    <h2><i class="fas fa-chart-line"></i> Step 5: Review Your Progress</h2>
+                    <p>Reflect on your learning and get help with anything still confusing.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="review-topic">What topic have you been studying?</label>
+                    <input type="text" id="review-topic" placeholder="e.g., Linear algebra">
+                </div>
+
+                <div class="progress-checklist">
+                    <label>What have you done so far?</label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="progress-items" value="read-summary">
+                            <span class="checkmark"></span>
+                            Read the summary/study guide
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="progress-items" value="tried-quiz">
+                            <span class="checkmark"></span>
+                            Tried a quiz
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="progress-items" value="missed-questions">
+                            <span class="checkmark"></span>
+                            Missed some questions
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="progress-items" value="still-confused">
+                            <span class="checkmark"></span>
+                            Still confused about something
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confused-concept">What are you still confused about?</label>
+                    <input type="text" id="confused-concept" placeholder="e.g., Matrix multiplication properties">
+                </div>
+
+                <div class="generated-prompt">
+                    <h4><i class="fas fa-magic"></i> Your AI Prompt:</h4>
+                    <div class="prompt-box" id="step5-prompt">
+                        Share your progress above to get personalized review help!
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt('step5-prompt')">
+                        <i class="fas fa-copy"></i> Copy Prompt
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <div class="navigation-buttons">
+            <button class="nav-btn" id="prev-btn" onclick="previousStep()">
+                <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            <button class="nav-btn primary" id="next-btn" onclick="nextStep()">
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="pomodoro-timer" id="pomodoro-timer">
+            <div class="timer-content">
+                <h4><i class="fas fa-clock"></i> Pomodoro Timer</h4>
+                <div class="timer-display">
+                    <span id="timer-minutes">25</span>:<span id="timer-seconds">00</span>
+                </div>
+                <div class="timer-controls">
+                    <button onclick="startTimer()"><i class="fas fa-play"></i></button>
+                    <button onclick="pauseTimer()"><i class="fas fa-pause"></i></button>
+                    <button onclick="resetTimer()"><i class="fas fa-stop"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
